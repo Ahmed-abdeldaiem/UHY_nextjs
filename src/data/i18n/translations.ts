@@ -337,12 +337,12 @@ export const translations = {
       eyebrow: "Global Impact, Local Presence",
       title: "An accredited independent member of BOKS International",
       paragraph1:
-        "An independent member of BOKS International, a top 10 global alliance of expert firms with more than 70 quality-assured member firms in over 50 countries around the world. With a rapidly growing global presence, their cross-border service offering facilitates the international operations of businesses of all sizes and ambitions. Supporting firm growth and development, BOKS International is the global alliance of choice offering clients fast and effective access to quality-assured professionals around the globe.",
+        "An independent member of BOKS International, a top 15 global alliance of expert firms with more than 120 quality-assured member firms in over 70 countries around the world — with the aspiration to join the Top 10 in the coming years. With a rapidly growing global presence, their cross-border service offering facilitates the international operations of businesses of all sizes and ambitions. Supporting firm growth and development, BOKS International is the global alliance of choice offering clients fast and effective access to quality-assured professionals around the globe.",
       paragraph2:
         "Supporting firm growth and development, we are the global alliance of choice offering clients fast and effective access to professionals around the globe.",
       memberFirms: "Member Firms",
       countries: "Countries",
-      badgeTitle: "A Top 10 Global Alliance of Professional Accountancy & Law Firms",
+      badgeTitle: "A Top 15 Global Alliance of Professional Accountancy & Law Firms",
       imageAlt: "A professional team meeting in a high-end Cairo office overlooking the Nile.",
       visitWebsite: "Visit BOKS International",
     },
@@ -1552,12 +1552,12 @@ export const translations = {
       eyebrow: "تأثير عالمي، حضور محلي",
       title: "عضو معتمد ومستقل في BOKS International",
       paragraph1:
-        "عضو مستقل في BOKS International، أحد أكبر 10 تحالفاً عالمياً للمكاتب المتخصصة، يضم أكثر من 70 مكتباً عضواً مضمون الجودة في أكثر من 50 دولة حول العالم. ومع حضور عالمي سريع النمو، تسهّل خدماتهم العابرة للحدود العمليات الدولية للشركات بمختلف أحجامها وطموحاتها. ودعماً لنمو المكاتب وتطورها، تُعدّ BOKS International التحالف العالمي المفضل الذي يتيح للعملاء وصولاً سريعاً وفعّالاً إلى مهنيين مضمونين بالجودة حول العالم.",
+        "عضو مستقل في BOKS International، أحد أكبر 15 تحالفاً عالمياً للمكاتب المتخصصة، يضم أكثر من 120 مكتباً عضواً مضمون الجودة في أكثر من 70 دولة حول العالم — مع تطلّعه للانضمام إلى قائمة أكبر 10 تحالفات خلال السنوات المقبلة. ومع حضور عالمي سريع النمو، تسهّل خدماتهم العابرة للحدود العمليات الدولية للشركات بمختلف أحجامها وطموحاتها. ودعماً لنمو المكاتب وتطورها، تُعدّ BOKS International التحالف العالمي المفضل الذي يتيح للعملاء وصولاً سريعاً وفعّالاً إلى مهنيين مضمونين بالجودة حول العالم.",
       paragraph2:
         "دعماً لنمو المكاتب وتطورها، نحن التحالف العالمي المفضل الذي يتيح للعملاء وصولاً سريعاً وفعّالاً إلى مهنيين حول العالم.",
       memberFirms: "مكاتب أعضاء",
       countries: "دول",
-      badgeTitle: "أحد أكبر 10 تحالفات عالمية لمكاتب المحاسبة والقانون المهنية",
+      badgeTitle: "أحد أكبر 15 تحالفاً عالمياً لمكاتب المحاسبة والقانون المهنية",
       imageAlt: "اجتماع فريق مهني في مكتب فاخر بالقاهرة يطل على النيل.",
       visitWebsite: "زيارة موقع BOKS International",
     },

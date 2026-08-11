@@ -136,8 +136,8 @@ export const partnershipImage = {
 };
 
 export const partnershipStats = [
-  { value: "70+", key: "memberFirms" as const },
-  { value: "50+", key: "countries" as const },
+  { value: "120+", key: "memberFirms" as const },
+  { value: "70+", key: "countries" as const },
 ];
 
 // ---------------------------------------------------------------------------
