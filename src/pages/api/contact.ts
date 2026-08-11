@@ -132,7 +132,7 @@ export default async function handler(
 
   try {
     await transporter.sendMail({
-      from: `"UHY Website" <${from}>`,
+      from: `"wmcpa-eg Website" <${from}>`,
       to,
       replyTo: `"${name}" <${email}>`,
       subject: `New contact request — ${service || "General enquiry"}`,
