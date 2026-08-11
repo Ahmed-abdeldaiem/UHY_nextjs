@@ -91,9 +91,16 @@ export default async function handler(
     ["Service", service || "—"],
   ];
 
+  // Email clients need an absolute URL — local/relative paths won't load.
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.wmcpa-eg.com"
+  ).replace(/\/$/, "");
+  const logoUrl = `${siteUrl}/logowhite-1.png`;
+
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:auto;color:#1a1224">
       <div style="background:#3D1A5C;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0">
+        <img src="${logoUrl}" alt="Upper Hand Young — Waled Mounir & Mohamed Arafa" height="40" style="display:block;height:40px;width:auto;margin:0 0 14px;border:0;outline:none;text-decoration:none" />
         <h2 style="margin:0;font-size:18px">New Contact Request</h2>
         <p style="margin:6px 0 0;opacity:.8;font-size:13px">Submitted via the website contact form</p>
       </div>
