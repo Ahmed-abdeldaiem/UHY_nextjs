@@ -13,9 +13,10 @@ export default function Document() {
           name="google-site-verification"
           content="HcaiPjovmQBCQzma4FKX8Cp11ooLJPCAymyrfWbrsro"
         />
-        <link rel="icon" href="/logo-icon-2.jpg" type="image/jpeg" sizes="48x48" />
-        <link rel="icon" href="/logo-icon-2.jpg" type="image/jpeg" sizes="192x192" />
-        <link rel="apple-touch-icon" href="/logo-icon-2.jpg" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"

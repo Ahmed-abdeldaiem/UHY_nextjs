@@ -93,13 +93,7 @@ export function SiteLayout({
         />
         <link rel="canonical" href={canonical} />
 
-        {/* Favicon for Google Search / browsers — lightweight share mark only */}
-        <link rel="icon" href={assets.logos.share} type="image/jpeg" sizes="48x48" />
-        <link rel="icon" href={assets.logos.share} type="image/jpeg" sizes="192x192" />
-        <link rel="icon" href={assets.logos.share} type="image/jpeg" sizes="any" />
-        <link rel="apple-touch-icon" href={assets.logos.share} sizes="180x180" />
-        <link rel="shortcut icon" href={assets.logos.share} />
-        <link rel="manifest" href="/site.webmanifest" />
+        {/* Favicon + manifest are declared once in _document.tsx (stable ICO/PNG). */}
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
