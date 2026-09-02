@@ -8,6 +8,7 @@ import {
   socialLinks,
   footerQuickServiceLinks,
   footerLegalLinks,
+  BOKS_INTERNATIONAL_URL,
   type SocialLink,
 } from "@/data/home";
 import { useLanguage } from "@/context/LanguageContext";
@@ -124,9 +125,27 @@ export function Footer() {
               height={112}
               className="h-20 sm:h-24 w-auto object-contain mb-6"
             />
-            <p className="font-body-md text-body-md text-surface-white/85 leading-relaxed mb-8 max-w-sm">
+            <p className="font-body-md text-body-md text-surface-white/85 leading-relaxed mb-6 max-w-sm">
               {t.footer.tagline}
             </p>
+
+            {/* BOKS International network membership — white mark relocated from the top bar */}
+            <a
+              href={BOKS_INTERNATIONAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="BOKS International"
+              className="group inline-flex items-center gap-3.5 mb-8 rounded-xl border border-surface-white/15 bg-surface-white/5 px-4 py-3 transition-all duration-300 hover:border-secondary-fixed/40 hover:bg-surface-white/10"
+            >
+              <img
+                src="/bokslogo.png"
+                alt="BOKS International"
+                className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="text-xs text-surface-white/75 leading-snug max-w-[13rem] border-s border-surface-white/20 ps-3.5">
+                {t.footer.boksMembership}
+              </span>
+            </a>
 
             {/* One email + WhatsApp for all branches */}
             <div className="flex items-center  w-full gap-5 mb-8">
