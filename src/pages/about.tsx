@@ -216,6 +216,28 @@ export default function AboutPage() {
               </motion.div>
             ))}
           </div>
+
+          {/* BOKS International membership certificate */}
+          <motion.div
+            {...fadeInUp}
+            transition={{ ...fadeInUp.transition, delay: 0.2 }}
+            className="mt-14 flex flex-col items-center"
+          >
+            <span className="text-secondary-fixed font-label-sm text-label-sm uppercase tracking-[0.25em] mb-5 inline-flex items-center gap-2">
+              <MaterialIcon name="workspace_premium" className="text-lg" />
+              {a.partnership.certificateLabel}
+            </span>
+            <div className="relative w-full max-w-3xl rounded-2xl bg-surface-white p-2.5 sm:p-3 shadow-2xl ring-1 ring-surface-white/20">
+              <Image
+                src="/certficate.jpeg"
+                alt={a.partnership.certificateAlt}
+                width={1024}
+                height={724}
+                className="w-full h-auto rounded-lg"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+          </motion.div>
         </Container>
       </section>
 

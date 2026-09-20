@@ -633,6 +633,9 @@ export const translations = {
         employees: "Employees Worldwide",
         feeIncome: "Annual Fee Income",
         partners: "Partners Worldwide",
+        certificateLabel: "Certificate of Membership",
+        certificateAlt:
+          "BOKS International Certificate of Membership presented to Upper Hand Young — Waled Mounir & Mohamed Arafa",
       },
       values: {
         eyebrow: "Our Values",
@@ -1849,6 +1852,9 @@ export const translations = {
         employees: "موظف حول العالم",
         feeIncome: "إجمالي الإيرادات السنوية",
         partners: "شريك حول العالم",
+        certificateLabel: "شهادة العضوية",
+        certificateAlt:
+          "شهادة عضوية BOKS International الممنوحة لـ Upper Hand Young — وليد منير ومحمد عرفة",
       },
       values: {
         eyebrow: "قيمنا",
