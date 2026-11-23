@@ -20,10 +20,6 @@ import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 const HERO_GRADIENT =
   "linear-gradient(105deg, #3D1A5C 0%, rgba(61,26,92,0.92) 32%, rgba(74,42,112,0.70) 56%, rgba(89,33,148,0.45) 80%, rgba(125,41,181,0.28) 100%)";
 
-function isRasterNeedsUnoptimized(src: string) {
-  return /\.jfif$/i.test(src);
-}
-
 /**
  * Expertise page — leadership strength, landmark publications and
  * professional presence at fairs, bookstores and universities.
@@ -317,7 +313,6 @@ export default function ExpertisePage() {
                           src={src}
                           alt={`${copy.title} — ${imageIndex + 1}`}
                           fill
-                          unoptimized={isRasterNeedsUnoptimized(src)}
                           className="object-cover transition-transform duration-700 group-hover:scale-110"
                           sizes={
                             isFeaturedSingle

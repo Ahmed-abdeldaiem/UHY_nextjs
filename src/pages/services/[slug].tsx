@@ -14,6 +14,7 @@ import { Container } from "@/components/ui/Container";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { fadeInUp } from "@/lib/animations";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 interface ServiceDetailPageProps {
   slug: string;
@@ -25,7 +26,7 @@ interface ServiceDetailPageProps {
  * Individual service page — brief, highlights and a strong contact CTA.
  */
 export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDetailPageProps) {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
   const s = t.servicesPage;
   const siteName = t.meta.siteName;
   const page = s.pages[serviceKey];
@@ -36,6 +37,10 @@ export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDet
     serviceKey === "corporate" ? s.corporate.description : s.details[serviceKey];
   const pageTitle = `${title} | ${siteName}`;
   const pageDescription = summary;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(t.nav.home, [
+    [t.nav.services, "/services"],
+    [title, `/services/${slug}`],
+  ], locale);
 
   return (
     <SiteLayout
@@ -43,6 +48,7 @@ export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDet
       description={pageDescription}
       path={`/services/${slug}`}
       ogImage={assets.images.servicesHero}
+      jsonLd={breadcrumbJsonLd}
     >
       {/* Hero */}
       <section className="relative w-full overflow-hidden bg-primary min-h-[380px] md:min-h-[480px] flex items-center">
@@ -201,8 +207,9 @@ export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDet
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: getAllServiceSlugs().map((slug) => ({ params: { slug } })),
+/** Prerender every slug in every locale ("/…" English, "/ar/…" Arabic). */
+export const getStaticPaths: GetStaticPaths = async ({ locales = ["en"] }) => ({
+  paths: getAllServiceSlugs().flatMap((slug) => locales.map((locale) => ({ params: { slug }, locale }))),
   fallback: false,
 });
 

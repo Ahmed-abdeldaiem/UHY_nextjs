@@ -1,9 +1,10 @@
 import {
   assets,
   corporateService,
-  getAllInsightSlugs,
   getAllServiceSlugs,
+  insightArticles,
   officialContact,
+  socialLinks,
 } from "@/data/home";
 
 /** Official share / favicon mark (lightweight) — not the UI design icon */
@@ -19,9 +20,11 @@ const BRAND_SHARE_LOGO = assets.logos.share;
 export const DEFAULT_SITE_URL = "https://www.wmcpa-eg.com";
 
 export function getSiteUrl(): string {
-  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (fromEnv) return fromEnv.replace(/\/$/, "");
-  return DEFAULT_SITE_URL;
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  if (!fromEnv) return DEFAULT_SITE_URL;
+  // The bare domain 308-redirects to www on Vercel, so a canonical on the bare
+  // domain would point crawlers at a redirect. Always upgrade it to www.
+  return fromEnv.replace(/^https?:\/\/wmcpa-eg\.com$/i, DEFAULT_SITE_URL);
 }
 
 /** Absolute URL for a site path (e.g. "/about" → "https://www.wmcpa-eg.com/about"). */
@@ -29,6 +32,19 @@ export function absoluteUrl(path = "/"): string {
   const base = getSiteUrl();
   if (!path || path === "/") return `${base}/`;
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export type SiteLocale = "en" | "ar";
+export const SITE_LOCALES: SiteLocale[] = ["en", "ar"];
+
+/**
+ * Absolute URL for a page in a given language.
+ * English has no prefix ("/about"); Arabic lives under "/ar" ("/ar/about", "/ar").
+ */
+export function localizedUrl(path = "/", locale: SiteLocale = "en"): string {
+  const clean = !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  if (locale === "en") return absoluteUrl(clean);
+  return `${getSiteUrl()}/ar${clean === "/" ? "" : clean}`;
 }
 
 export function absoluteAssetUrl(assetPath: string): string {
@@ -42,6 +58,8 @@ export interface SitemapEntry {
   path: string;
   changefreq: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority: number;
+  /** Optional ISO date (YYYY-MM-DD); defaults to the build/request date */
+  lastmod?: string;
 }
 
 /**
@@ -67,10 +85,11 @@ export function getSitemapEntries(): SitemapEntry[] {
     priority: slug === corporateService.slug ? 0.8 : 0.75,
   }));
 
-  const insightEntries: SitemapEntry[] = getAllInsightSlugs().map((slug) => ({
-    path: `/insights/${slug}`,
+  const insightEntries: SitemapEntry[] = insightArticles.map((article) => ({
+    path: `/insights/${article.slug}`,
     changefreq: "monthly" as const,
     priority: 0.7,
+    lastmod: article.publishedAt,
   }));
 
   return [...staticEntries, ...serviceEntries, ...insightEntries];
@@ -78,19 +97,31 @@ export function getSitemapEntries(): SitemapEntry[] {
 
 export function buildSitemapXml(entries: SitemapEntry[], lastmod = new Date()): string {
   const lastmodIso = lastmod.toISOString().slice(0, 10);
+  // One <url> per page per language; each lists both language versions
+  // (+ x-default) so Google pairs the English and Arabic pages.
   const urls = entries
-    .map(
-      (entry) => `  <url>
-    <loc>${absoluteUrl(entry.path === "/" ? "/" : entry.path)}</loc>
-    <lastmod>${lastmodIso}</lastmod>
+    .flatMap((entry) => {
+      const alternates = [
+        ...SITE_LOCALES.map(
+          (code) =>
+            `    <xhtml:link rel="alternate" hreflang="${code}" href="${localizedUrl(entry.path, code)}"/>`,
+        ),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${localizedUrl(entry.path, "en")}"/>`,
+      ].join("\n");
+      return SITE_LOCALES.map(
+        (code) => `  <url>
+    <loc>${localizedUrl(entry.path, code)}</loc>
+${alternates}
+    <lastmod>${entry.lastmod ?? lastmodIso}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(1)}</priority>
   </url>`,
-    )
+      );
+    })
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;
@@ -150,11 +181,11 @@ export function buildOrganizationJsonLd(siteName: string) {
       },
       {
         "@type": "PostalAddress",
-        addressLocality: "Cairo",
-        addressRegion: "Giza",
+        addressLocality: "New Cairo",
+        addressRegion: "Cairo",
         addressCountry: "EG",
         streetAddress:
-          "Building 4, 4th Floor, Arkan Plaza, Plot 31, Zayed 2000 Compound, El Sheikh Zayed",
+          "Eastlane Mall, Plot 340 B, in front of Concord Plaza, First Floor (Regus), 90th Street, Fifth Settlement",
       },
     ],
     contactPoint: [
@@ -166,7 +197,8 @@ export function buildOrganizationJsonLd(siteName: string) {
         availableLanguage: ["en", "ar"],
       },
     ],
-    sameAs: [],
+    // Filled automatically from socialLinks in src/data/home.ts once URLs are added
+    sameAs: socialLinks.map((link) => link.href).filter(Boolean),
   };
 }
 
@@ -188,5 +220,24 @@ export function buildWebSiteJsonLd(siteName: string) {
       },
     },
     inLanguage: ["en", "ar"],
+  };
+}
+
+/** BreadcrumbList JSON-LD — `items` are [label, path] pairs that follow Home. */
+export function buildBreadcrumbJsonLd(
+  homeLabel: string,
+  items: Array<[string, string]>,
+  locale: SiteLocale = "en",
+) {
+  const all: Array<[string, string]> = [[homeLabel, "/"], ...items];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map(([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: localizedUrl(path, locale),
+    })),
   };
 }

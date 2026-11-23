@@ -13,6 +13,7 @@ import {
 } from "@/data/home";
 import { useLanguage } from "@/context/LanguageContext";
 import { Container } from "@/components/ui/Container";
+import { CompanyProfileLink } from "@/components/ui/CompanyProfileLink";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { fadeInUp } from "@/lib/animations";
@@ -226,6 +227,11 @@ export function Footer() {
                 className="text-base rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               />
             </Link>
+
+            <CompanyProfileLink
+              className="mt-3 flex w-fit items-center gap-2 px-6 py-3 border border-surface-white/40 text-surface-white rounded-lg font-label-sm text-label-sm hover:bg-surface-white/10 transition-all duration-300"
+              iconClassName="text-base text-secondary-fixed"
+            />
           </motion.div>
         </div>
 

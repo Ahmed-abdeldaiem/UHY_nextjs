@@ -13,7 +13,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Container } from "@/components/ui/Container";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
-import { absoluteAssetUrl, absoluteUrl } from "@/lib/seo";
+import { absoluteAssetUrl, buildBreadcrumbJsonLd, localizedUrl } from "@/lib/seo";
 import { fadeInUp } from "@/lib/animations";
 
 interface InsightArticlePageProps {
@@ -21,6 +21,7 @@ interface InsightArticlePageProps {
   articleId: InsightArticleId;
   image: string;
   icon: string;
+  publishedAt: string;
 }
 
 /**
@@ -31,8 +32,9 @@ export default function InsightArticlePage({
   articleId,
   image,
   icon,
+  publishedAt,
 }: InsightArticlePageProps) {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
   const content = t.insights.articles[articleId];
   const siteName = t.meta.siteName;
   const pageTitle = `${content.title} | ${siteName}`;
@@ -43,7 +45,9 @@ export default function InsightArticlePage({
     headline: content.title,
     description: content.excerpt,
     image: absoluteAssetUrl(image),
-    datePublished: content.date,
+    datePublished: publishedAt,
+    dateModified: publishedAt,
+    inLanguage: isRtl ? "ar" : "en",
     author: {
       "@type": "Organization",
       name: siteName,
@@ -56,8 +60,12 @@ export default function InsightArticlePage({
         url: absoluteAssetUrl("/logo-icon-2.jpg"),
       },
     },
-    mainEntityOfPage: absoluteUrl(`/insights/${slug}`),
+    mainEntityOfPage: localizedUrl(`/insights/${slug}`, locale),
   };
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(t.nav.home, [
+    [t.nav.insights, "/insights"],
+    [content.title, `/insights/${slug}`],
+  ], locale);
 
   return (
     <SiteLayout
@@ -65,7 +73,7 @@ export default function InsightArticlePage({
       description={content.excerpt}
       path={`/insights/${slug}`}
       ogImage={image}
-      jsonLd={articleJsonLd}
+      jsonLd={[articleJsonLd, breadcrumbJsonLd]}
     >
       {/* Hero banner */}
       <section className="relative w-full overflow-hidden bg-primary min-h-[360px] md:min-h-[460px] flex items-end">
@@ -190,7 +198,7 @@ export default function InsightArticlePage({
                 <div className="rounded-3xl bg-[#3D1A5C] text-surface-white p-7 relative overflow-hidden">
                   <div
                     className="pointer-events-none absolute -bottom-8 -end-8 w-36 h-36 bg-contain bg-no-repeat opacity-[0.12]"
-                    style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+                    style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
                   />
                   <h3 className="relative font-headline-md text-headline-md mb-3">
                     {t.cta.title}
@@ -243,8 +251,9 @@ export default function InsightArticlePage({
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: getAllInsightSlugs().map((slug) => ({ params: { slug } })),
+/** Prerender every slug in every locale ("/…" English, "/ar/…" Arabic). */
+export const getStaticPaths: GetStaticPaths = async ({ locales = ["en"] }) => ({
+  paths: getAllInsightSlugs().flatMap((slug) => locales.map((locale) => ({ params: { slug }, locale }))),
   fallback: false,
 });
 
@@ -261,6 +270,7 @@ export const getStaticProps: GetStaticProps<InsightArticlePageProps> = async (co
       articleId: article.id,
       image: article.image,
       icon: article.icon,
+      publishedAt: article.publishedAt,
     },
   };
 };

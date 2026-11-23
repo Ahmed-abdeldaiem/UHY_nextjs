@@ -19,7 +19,7 @@ export const translations = {
       homeDescription:
         "Upper Hand Young — Waled Mounir & Mohamed Arafa. Certified Public Accountants and a BOKS International member firm in Egypt, delivering specialist audit, tax and advisory services to leading institutions across Egypt and the Arab world.",
       keywords:
-        "Upper Hand Young, Upper Hand Young Egypt, UHY Egypt, Waled Mounir, Mohamed Arafa, Waled Mounir & Mohamed Arafa, CPA Egypt, audit Egypt, tax advisory Egypt, transfer pricing Egypt, corporate governance Egypt, internal audit Egypt, BOKS International Egypt, BOKS member firm Egypt, Cairo accountant, Alexandria accountant, Sheikh Zayed audit firm, Smouha accountant",
+        "Upper Hand Young, Upper Hand Young Egypt, UHY Egypt, Waled Mounir, Mohamed Arafa, Waled Mounir & Mohamed Arafa, CPA Egypt, audit Egypt, tax advisory Egypt, transfer pricing Egypt, corporate governance Egypt, internal audit Egypt, BOKS International Egypt, BOKS member firm Egypt, Cairo accountant, Alexandria accountant, New Cairo audit firm, Fifth Settlement accountant, Smouha accountant",
     },
     nav: {
       home: "Home",
@@ -359,7 +359,7 @@ export const translations = {
         name: "Cairo Office",
         company: "United For Auditing, Tax, Advisory & Financial Services",
         address:
-          "Building 4, 4th Floor, Arkan Plaza, Plot 31, Zayed 2000 Compound, El Sheikh Zayed, Giza Governorate, Egypt.",
+          "Eastlane Mall, Plot 340 B, in front of Concord Plaza, First Floor (Regus), 90th Street, Fifth Settlement, New Cairo, Egypt.",
       },
       alexandria: {
         name: "Alexandria Office",
@@ -974,6 +974,11 @@ export const translations = {
         },
       },
     },
+    companyProfile: {
+      label: "Company Profile",
+      cta: "Download Company Profile",
+      hint: "PDF · opens in a new tab",
+    },
     cta: {
       title: "Ready to scale your business?",
       description:
@@ -1091,7 +1096,7 @@ export const translations = {
           bullets: [
             "Email: info@wmcpa-eg.com",
             "Alexandria Office: 38 El-Prince Ibrahim Street, Ezbet Saad, Smouha, Alexandria, Egypt",
-            "Cairo Office: Building 4, 4th Floor, Arkan Plaza, Plot 31, Zayed 2000 Compound, El Sheikh Zayed, Giza, Egypt",
+            "Cairo Office: Eastlane Mall, Plot 340 B, in front of Concord Plaza, First Floor (Regus), 90th Street, Fifth Settlement, New Cairo, Egypt",
             "WhatsApp: +2 011 1117 4241",
           ],
         },
@@ -1239,7 +1244,7 @@ export const translations = {
       homeDescription:
         "Upper Hand Young — وليد منير ومحمد عرفة. محاسبون قانونيون وعضو في شبكة BOKS International العالمية، نقدّم خدمات متخصصة في التدقيق والضرائب والاستشارات لكبرى المؤسسات في مصر والوطن العربي.",
       keywords:
-        "Upper Hand Young, أبر هاند يونغ, وليد منير, محمد عرفة, وليد منير ومحمد عرفة, محاسب قانوني مصر, تدقيق مصر, استشارات ضريبية مصر, تسعير المعاملات, حوكمة الشركات, مراجعة داخلية, BOKS International مصر, عضو BOKS مصر, محاسب القاهرة, محاسب الإسكندرية, تدقيق الشيخ زايد, محاسب سموحة",
+        "Upper Hand Young, أبر هاند يونغ, وليد منير, محمد عرفة, وليد منير ومحمد عرفة, محاسب قانوني مصر, تدقيق مصر, استشارات ضريبية مصر, تسعير المعاملات, حوكمة الشركات, مراجعة داخلية, BOKS International مصر, عضو BOKS مصر, محاسب القاهرة, محاسب الإسكندرية, تدقيق التجمع الخامس, محاسب القاهرة الجديدة, محاسب سموحة",
     },
     nav: {
       home: "الرئيسية",
@@ -1578,7 +1583,7 @@ export const translations = {
         name: "مكتب القاهرة",
         company: "United For Auditing, Tax, Advisory & Financial Services",
         address:
-          "مبنى 4، الطابق الرابع، أركان بلازا، قطعة 31، كمبوند زايد 2000، الشيخ زايد، محافظة الجيزة، مصر.",
+          "إيست لين مول، قطعة 340 ب، أمام كونكورد بلازا، الدور الأول (ريجس)، شارع التسعين، التجمع الخامس، القاهرة الجديدة، مصر.",
       },
       alexandria: {
         name: "مكتب الإسكندرية",
@@ -2192,6 +2197,11 @@ export const translations = {
         },
       },
     },
+    companyProfile: {
+      label: "الملف التعريفي",
+      cta: "تحميل الملف التعريفي",
+      hint: "PDF · يفتح في نافذة جديدة",
+    },
     cta: {
       title: "هل أنت مستعد لتوسيع أعمالك؟",
       description:
@@ -2308,7 +2318,7 @@ export const translations = {
           bullets: [
             "البريد الإلكتروني: info@wmcpa-eg.com",
             "مكتب الإسكندرية: 38 شارع الأمير إبراهيم، عزبة سعد، سموحة، الإسكندرية، مصر",
-            "مكتب القاهرة: مبنى 4، الطابق الرابع، أركان بلازا، قطعة 31، كمبوند زايد 2000، الشيخ زايد، الجيزة، مصر",
+            "مكتب القاهرة: إيست لين مول، قطعة 340 ب، أمام كونكورد بلازا، الدور الأول (ريجس)، شارع التسعين، التجمع الخامس، القاهرة الجديدة، مصر",
             "واتساب: +2 011 1117 4241",
           ],
         },

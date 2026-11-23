@@ -23,6 +23,8 @@ export const assets = {
      */
     share: "/logo-icon-2.jpg",
   },
+  /** Default 1200×630 social share card — regenerate with scripts/generate-og-image.mjs */
+  ogDefault: "/og-image.jpg",
   images: {
     /** Branded background used behind the site footer */
     footerBackground: "/footer.jpg",
@@ -46,6 +48,15 @@ export const assets = {
 // ---------------------------------------------------------------------------
 
 export const SERVICES_PAGE_HREF = "/services";
+
+/**
+ * Company profile (PDF on Google Drive) — the button opens the file matching
+ * the visitor's current language. Replace the IDs here to update the files.
+ */
+export const companyProfile = {
+  en: "https://drive.google.com/file/d/1qrY42HoxZz9-m1dz94SDg-P_nc4Rmt9X/view",
+  ar: "https://drive.google.com/file/d/1iygALP7HOg6Ng4yiPln5i5TtjXwrRf9H/view",
+} as const;
 
 /** Official BOKS International global website */
 export const BOKS_INTERNATIONAL_URL = "https://boks-international.com/";
@@ -187,9 +198,9 @@ export const offices: OfficeData[] = [
     mobile: SHARED_MOBILE,
     email: SHARED_EMAIL,
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Arkan%20Plaza%2C%20El%20Sheikh%20Zayed%2C%20Giza%2C%20Egypt&travelmode=driving",
+      "https://www.google.com/maps/dir/?api=1&destination=Eastlane%20Mall%2C%2090th%20Street%2C%20Fifth%20Settlement%2C%20New%20Cairo%2C%20Egypt&travelmode=driving",
     mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27633.67134648762!2d30.974413810426725!3d30.0308636502199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14585b0525c31285%3A0xe916bcf3ee2db2ad!2sArkan%20Plaza!5e0!3m2!1sen!2seg!4v1785088796786!5m2!1sen!2seg",
+      "https://www.google.com/maps?q=Eastlane%20Mall%2C%2090th%20Street%2C%20Fifth%20Settlement%2C%20New%20Cairo%2C%20Egypt&output=embed",
   },
 ];
 
@@ -401,22 +412,22 @@ export const expertiseGalleries: {
 }[] = [
   {
     key: "cairoFair",
-    images: ["/Cairo2.jfif", "/Cairo3.jfif", "/Cairo4.jfif"],
+    images: ["/Cairo2.jpg", "/Cairo3.jpg", "/Cairo4.jpg"],
   },
   {
     key: "jarir",
-    images: ["/Jarir.jfif"],
+    images: ["/Jarir.jpg"],
   },
   {
     key: "riyadhFair",
-    images: ["/Riyad1.jfif", "/Riyad2.jfif", "/Riyad3.jfif", "/Riyad4.jfif"],
+    images: ["/Riyad1.jpg", "/Riyad2.jpg", "/Riyad3.jpg", "/Riyad4.jpg"],
   },
   {
     key: "universities",
     images: [
-      "/college1.jfif",
-      "/college2.jfif",
-      "/college3.jfif",
+      "/college1.jpg",
+      "/college2.jpg",
+      "/college3.jpg",
       "/college4.jpeg",
       "/college5.jpeg",
       "/college6.jpeg",
@@ -590,6 +601,8 @@ export interface InsightArticleConfig {
   slug: string;
   image: string;
   icon: string;
+  /** ISO date (YYYY-MM-DD) for Article schema + sitemap — edit to the real publish date */
+  publishedAt: string;
 }
 
 /**
@@ -602,24 +615,28 @@ export const insightArticles: InsightArticleConfig[] = [
     slug: "third-party-risk-assessment-ey-breach",
     image: "/service.jpg",
     icon: "security",
+    publishedAt: "2026-04-01",
   },
   {
     id: "meahcoRevenue",
     slug: "meahco-revenue-recognition-case",
     image: "/egypt.jpg",
     icon: "gavel",
+    publishedAt: "2026-07-27",
   },
   {
     id: "securitizationBubble",
     slug: "egypt-real-estate-securitization",
     image: "/indust3.jpg",
     icon: "apartment",
+    publishedAt: "2026-07-27",
   },
   {
     id: "ias15Revenue",
     slug: "ias-15-revenue-from-contracts",
     image: "/indust1.jpg",
     icon: "receipt_long",
+    publishedAt: "2026-07-27",
   },
 ];
 

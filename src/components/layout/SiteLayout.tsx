@@ -8,7 +8,8 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import {
   absoluteAssetUrl,
-  absoluteUrl,
+  localizedUrl,
+  SITE_LOCALES,
   buildOrganizationJsonLd,
   buildWebSiteJsonLd,
 } from "@/lib/seo";
@@ -24,7 +25,7 @@ interface SiteLayoutProps {
    * so every page gets a correct absolute canonical automatically.
    */
   path?: string;
-  /** Optional Open Graph / Twitter image path — defaults to logos.share (logo-icon-2) */
+  /** Optional Open Graph / Twitter image path — defaults to assets.ogDefault (1200×630) */
   ogImage?: string;
   /** Hide page from search engines (placeholders / drafts) */
   noIndex?: boolean;
@@ -42,7 +43,7 @@ function imageMimeType(assetPath: string): string {
 
 /**
  * Shared page shell: navbar + main + footer, with brand SEO defaults.
- * Favicon / default OG use logos.share (logo-icon-2) — UI keeps logos.icon.
+ * Favicon uses logos.share; default OG card is assets.ogDefault (1200×630). UI keeps logos.icon.
  */
 export function SiteLayout({
   children,
@@ -66,8 +67,10 @@ export function SiteLayout({
     (typeof router.asPath === "string"
       ? router.asPath.split("?")[0].split("#")[0]
       : "/");
-  const canonical = absoluteUrl(resolvedPath === "" ? "/" : resolvedPath);
-  const sharePath = ogImage ?? assets.logos.share;
+  const pagePath = resolvedPath === "" ? "/" : resolvedPath;
+  // Each language is its own canonical URL; hreflang links the pair together.
+  const canonical = localizedUrl(pagePath, locale);
+  const sharePath = ogImage ?? assets.ogDefault;
   const shareImage = absoluteAssetUrl(sharePath);
   const shareMime = imageMimeType(sharePath);
   const isDefaultShare = !ogImage;
@@ -83,15 +86,17 @@ export function SiteLayout({
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        {t.meta.keywords ? <meta name="keywords" content={t.meta.keywords} /> : null}
         <meta name="application-name" content={siteName} />
         <meta name="author" content={siteName} />
-        <meta name="theme-color" content="#3D1A5C" />
         <meta
           name="robots"
           content={noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}
         />
         <link rel="canonical" href={canonical} />
+        {SITE_LOCALES.map((code) => (
+          <link key={code} rel="alternate" hrefLang={code} href={localizedUrl(pagePath, code)} />
+        ))}
+        <link rel="alternate" hrefLang="x-default" href={localizedUrl(pagePath, "en")} />
 
         {/* Favicon + manifest are declared once in _document.tsx (stable ICO/PNG). */}
 
@@ -107,14 +112,14 @@ export function SiteLayout({
         <meta property="og:image:type" content={shareMime} />
         {isDefaultShare ? (
           <>
-            <meta property="og:image:width" content="600" />
-            <meta property="og:image:height" content="600" />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
           </>
         ) : null}
         <meta property="og:image:alt" content={siteName} />
 
         {/* Twitter / X */}
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={shareImage} />

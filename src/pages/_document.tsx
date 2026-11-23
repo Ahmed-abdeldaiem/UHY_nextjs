@@ -1,12 +1,15 @@
-import { Html, Head, Main, NextScript } from "next/document";
+import { Html, Head, Main, NextScript, type DocumentProps } from "next/document";
 
 /**
  * Document shell — loads global fonts that are not managed by next/font.
  * Inter is loaded via next/font in _app.tsx; Material Symbols loads here.
  */
-export default function Document() {
+export default function Document({ locale }: DocumentProps) {
+  // lang + dir come from the URL locale ("/ar/..." → Arabic, RTL) so the
+  // server-rendered HTML is already correct before any JavaScript runs.
+  const lang = locale === "ar" ? "ar" : "en";
   return (
-    <Html lang="en" className="scroll-smooth">
+    <Html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="scroll-smooth">
       <Head>
         <meta name="theme-color" content="#3D1A5C" />
         <meta

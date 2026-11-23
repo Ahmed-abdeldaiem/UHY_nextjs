@@ -3,6 +3,7 @@ import { officialContact } from "@/data/home";
 import { useLanguage } from "@/context/LanguageContext";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { BrandIcon } from "@/components/ui/BrandIcon";
+import { CompanyProfileLink } from "@/components/ui/CompanyProfileLink";
 
 /**
  * Slim utility bar above the main navigation — Contact Partner CTA + official email + WhatsApp.
@@ -35,6 +36,13 @@ export function TopBar() {
         </Link>
 
         <div className="flex items-center gap-3 sm:gap-4 md:gap-6 min-w-0 overflow-x-auto scrollbar-none">
+          {/* Company profile PDF (language-aware) — hidden on very small screens to keep the bar tidy */}
+          <CompanyProfileLink
+            variant="compact"
+            className="hidden sm:inline-flex items-center gap-1.5 shrink-0 text-[11px] md:text-xs font-semibold text-surface-white hover:text-[#ff9100] transition-colors"
+            iconClassName="text-sm text-[#ff9100]"
+          />
+
           {/* Official email */}
           <a
             href={`mailto:${officialContact.email}`}

@@ -1,21 +1,11 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useRouter } from "next/router";
 import {
   DEFAULT_LOCALE,
   translations,
   type Locale,
   type TranslationKeys,
 } from "@/data/i18n/translations";
-
-/** Renamed after rebrand so old Arabic prefs under `boks-locale` do not override English default */
-const STORAGE_KEY = "uhy-locale";
 
 interface LanguageContextValue {
   locale: Locale;
@@ -27,49 +17,42 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function toLocale(value: string | undefined): Locale {
+  return value === "ar" ? "ar" : DEFAULT_LOCALE;
+}
+
 /**
- * Site-wide language state.
- * Default is always English on first visit; Arabic only after the user switches.
- * Choice is persisted for later visits.
+ * Site-wide language state — driven by the URL (Next.js i18n routing):
+ * "/about" is English, "/ar/about" is Arabic. The server renders the right
+ * language from the first byte, so crawlers and visitors never see a flash.
+ *
+ * Switching language is a client-side navigation to the same page in the
+ * other locale (no full reload; both translation sets are already bundled).
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
-  const [isReady, setIsReady] = useState(false);
+  const router = useRouter();
+  const locale = toLocale(router.locale);
 
-  // Restore saved language on mount — English unless the user previously chose Arabic
+  // <html lang/dir> are set on the server in _document; keep them in sync
+  // after client-side switches (the document itself is not re-rendered).
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "ar") {
-        setLocaleState("ar");
-      } else {
-        setLocaleState("en");
-        localStorage.setItem(STORAGE_KEY, "en");
-      }
-    } catch {
-      setLocaleState("en");
-    }
-    setIsReady(true);
-  }, []);
-
-  // Sync <html> dir/lang and persist after the user (or restore) sets a locale
-  useEffect(() => {
-    if (!isReady) return;
     const root = document.documentElement;
     root.lang = locale;
     root.dir = locale === "ar" ? "rtl" : "ltr";
-    try {
-      localStorage.setItem(STORAGE_KEY, locale);
-    } catch {
-      /* ignore storage errors */
-    }
-  }, [locale, isReady]);
+  }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === toLocale(router.locale)) return;
+      const { pathname, query, asPath } = router;
+      void router.push({ pathname, query }, asPath, { locale: next, scroll: false });
+    },
+    [router],
+  );
 
   const toggleLanguage = useCallback(() => {
-    setLocaleState((prev) => (prev === "en" ? "ar" : "en"));
-  }, []);
+    setLocale(locale === "en" ? "ar" : "en");
+  }, [locale, setLocale]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
