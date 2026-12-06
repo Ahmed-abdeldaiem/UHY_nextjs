@@ -18,17 +18,8 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { fadeInUp } from "@/lib/animations";
 
-const DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/ahmed-abdeldaiem-a26079227/";
-const DEVELOPER_EMAIL = "ahmadabdeldaiem18@gmail.com";
-
-/** Official Gmail glyph (envelope with the red "M" fold). */
-function GmailIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true" focusable="false">
-      <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
-    </svg>
-  );
-}
+/** Developer portfolio — opened from the footer credit (English version of the profile). */
+const DEVELOPER_PROFILE_URL = "https://ahmadabdeldaiem.vercel.app/en";
 
 const socialItemClass =
   "inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-white/10 border border-surface-white/15 text-surface-white/85 transition-all duration-300 hover:bg-[#ff9100] hover:text-white hover:border-transparent hover:-translate-y-0.5";
@@ -255,25 +246,23 @@ export function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col  gap-2">
-          <div className="flex items-center gap-2 text-xs text-surface-white/50">
-            <span>{t.footer.developedBy}</span>
+          <p className="text-xs text-surface-white/50">
+            {t.footer.developedByPrefix}{" "}
+            {/* Name only: colour shift + underline that sweeps in from the reading start (LTR/RTL aware) */}
             <a
-              href={DEVELOPER_LINKEDIN}
+              href={DEVELOPER_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={t.footer.developedByLinkedIn}
-              className="inline-flex items-center justify-center text-surface-white/60 hover:text-secondary-fixed transition-colors"
+              aria-label={t.footer.developerProfileLabel}
+              className="group relative inline-block font-semibold text-surface-white/75 rounded-sm transition-colors duration-300 ease-out hover:text-secondary-fixed focus-visible:text-secondary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
             >
-              <BrandIcon platform="linkedin" className="w-3.5 h-3.5" />
+              {t.footer.developerName}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-left rtl:origin-right scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+              />
             </a>
-            <a
-              href={`mailto:${DEVELOPER_EMAIL}`}
-              aria-label={t.footer.developedByEmail}
-              className="inline-flex items-center justify-center text-surface-white/60 hover:text-[#EA4335] transition-colors"
-            >
-              <GmailIcon className="w-3 h-3" />
-            </a>
-          </div>
+          </p>
         </div>
       </Container>
     </footer>
