@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Photo staging library (source for scripts/prepare-site-images.mjs) — not deployed
+/public/New_Images_For_Website/

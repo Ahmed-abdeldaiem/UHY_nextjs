@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         <div className="absolute inset-0 z-0" style={{ background: HERO_GRADIENT }} />
         <div
           className="pointer-events-none absolute inset-0 z-0 bg-no-repeat bg-center bg-contain opacity-[0.07]"
-          style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+          style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
         />
         <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#2a1040]/60 via-transparent to-transparent" />
 
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
           >
             <div
               className="pointer-events-none absolute -bottom-10 -end-10 w-44 h-44 bg-contain bg-no-repeat opacity-[0.12]"
-              style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+              style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
             />
             <h2 className="relative font-headline-md text-headline-md mb-3">
               {p.contactCta}

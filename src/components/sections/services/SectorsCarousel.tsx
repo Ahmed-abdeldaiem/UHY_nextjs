@@ -104,7 +104,7 @@ export function SectorsCarousel() {
                   {/* Branded logo watermark */}
                   <div
                     className="pointer-events-none absolute -bottom-6 -end-6 w-44 h-44 bg-no-repeat bg-contain bg-right-bottom opacity-[0.08] transition-all duration-500 group-hover:opacity-20 group-hover:scale-110"
-                    style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+                    style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
                   />
                   {/* Warm glow on hover */}
                   <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-secondary-fixed/25 via-transparent to-transparent" />

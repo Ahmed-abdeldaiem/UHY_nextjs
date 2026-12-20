@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { assets, offices, officialContact } from "@/data/home";
+import { heroArt, officePhotos } from "@/data/media";
+import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import { useLanguage } from "@/context/LanguageContext";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Container } from "@/components/ui/Container";
@@ -33,11 +35,12 @@ export default function LocationsPage() {
       <section className="relative w-full overflow-hidden bg-primary min-h-[440px] md:min-h-[560px] flex items-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src={assets.images.locationsHero}
+            src={isRtl ? heroArt.locations.rtl : heroArt.locations.ltr}
             alt=""
             fill
             priority
-            className={`object-cover object-center ${isRtl ? "-scale-x-100" : ""}`}
+            /* Photo sits opposite the text; anchor to that side so it is never cropped away */
+            className={`object-cover ${isRtl ? "object-left" : "object-right"}`}
             sizes="100vw"
           />
         </div>
@@ -204,6 +207,24 @@ export default function LocationsPage() {
               </motion.article>
             );
           })}
+
+          {/* Real photos from our offices — one company, one team */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h2 className="mb-5 flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-[0.15em] text-primary/70">
+              <MaterialIcon name="photo_library" className="text-lg text-secondary" />
+              {l.officePhotos}
+            </h2>
+            <PhotoGallery
+              photos={officePhotos}
+              gridClassName="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
+              sizes="(min-width: 768px) 24vw, 46vw"
+            />
+          </motion.div>
 
           <ContactPartnerCard className="pt-2" />
         </Container>

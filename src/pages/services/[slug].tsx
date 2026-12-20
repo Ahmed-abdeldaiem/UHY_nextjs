@@ -15,6 +15,7 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { fadeInUp } from "@/lib/animations";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { servicePhotos } from "@/data/media";
 
 interface ServiceDetailPageProps {
   slug: string;
@@ -37,6 +38,7 @@ export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDet
     serviceKey === "corporate" ? s.corporate.description : s.details[serviceKey];
   const pageTitle = `${title} | ${siteName}`;
   const pageDescription = summary;
+  const photo = servicePhotos[slug];
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(t.nav.home, [
     [t.nav.services, "/services"],
     [title, `/services/${slug}`],
@@ -129,16 +131,36 @@ export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDet
               </p>
             </motion.div>
 
+            <div className="lg:col-span-5 space-y-6">
+            {/* Real photo from our office — the team behind this service */}
+            {photo ? (
+              <motion.figure
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55 }}
+                className="group relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl ring-1 ring-outline-variant/60"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 38vw, 92vw"
+                  className="object-cover object-[center_35%] transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-primary via-secondary-fixed to-primary" />
+              </motion.figure>
+            ) : null}
             <motion.aside
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="lg:col-span-5 rounded-3xl bg-[#3D1A5C] text-surface-white p-8 md:p-9 relative overflow-hidden shadow-xl"
+              className="rounded-3xl bg-[#3D1A5C] text-surface-white p-8 md:p-9 relative overflow-hidden shadow-xl"
             >
               <div
                 className="pointer-events-none absolute -bottom-8 -end-8 w-40 h-40 bg-contain bg-no-repeat opacity-[0.12]"
-                style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+                style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
               />
               <h3 className="relative font-headline-md text-headline-md mb-6">
                 {s.detailHighlightsTitle}
@@ -157,6 +179,7 @@ export default function ServiceDetailPage({ slug, serviceKey, icon }: ServiceDet
                 ))}
               </ul>
             </motion.aside>
+            </div>
           </div>
         </Container>
       </section>

@@ -9,11 +9,14 @@ import {
   pillarGradients,
   pillarKeys,
 } from "@/data/home";
+import { aboutPhotos, officeLifePhotos, teamHeadshots } from "@/data/media";
 import { useLanguage } from "@/context/LanguageContext";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Container } from "@/components/ui/Container";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { LeadershipSection } from "@/components/sections/shared/LeadershipSection";
+import { PhotoGallery } from "@/components/ui/PhotoGallery";
+import { OfficeTourVideo } from "@/components/ui/OfficeTourVideo";
 import { fadeInUp, slideInFromSide } from "@/lib/animations";
 
 const pillarBackgrounds = {
@@ -28,7 +31,7 @@ const pillarBackgrounds = {
  * purpose (goal/vision/mission), and closing CTA.
  */
 export default function AboutPage() {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
   const a = t.about;
 
   return (
@@ -39,11 +42,11 @@ export default function AboutPage() {
       <section className="relative w-full  overflow-hidden bg-primary min-h-[460px] md:min-h-[620px] flex items-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src={aboutImages.hero}
+            src={aboutPhotos.hero.src}
             alt=""
             fill
             priority
-            className="object-cover object-center"
+            className="object-cover object-[center_35%]"
             sizes="100vw"
           />
         </div>
@@ -119,11 +122,12 @@ export default function AboutPage() {
               <div className="absolute -inset-3 bg-primary/5 rounded-3xl -rotate-2" />
               <div className="bg-surface-white p-2 rounded-2xl shadow-2xl relative">
                 <Image
-                  src={aboutImages.story}
-                  alt={a.story.imageAlt}
-                  width={640}
-                  height={480}
-                  className="rounded-xl w-full h-auto object-cover"
+                  src={aboutPhotos.story.src}
+                  alt={aboutPhotos.story.alt[locale]}
+                  width={aboutPhotos.story.width}
+                  height={aboutPhotos.story.height}
+                  sizes="(min-width: 1024px) 40vw, 92vw"
+                  className="rounded-xl w-full h-auto max-h-[640px] object-cover object-[center_30%]"
                 />
               </div>
               <motion.div
@@ -288,6 +292,100 @@ export default function AboutPage() {
       </section>
 
       <LeadershipSection />
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Our team — group photo + headshots (partners first, no names)       */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="py-section-gap bg-background relative overflow-hidden" id="team">
+        <Container className="relative z-10">
+          <motion.div {...fadeInUp} className="max-w-2xl mx-auto text-center mb-12">
+            <span className="text-secondary font-label-sm text-label-sm uppercase tracking-[0.2em] mb-4 block">
+              {a.team.eyebrow}
+            </span>
+            <h2 className="font-headline-lg text-headline-lg text-primary mb-4">{a.team.title}</h2>
+            <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              {a.team.subtitle}
+            </p>
+          </motion.div>
+
+          <motion.figure
+            {...fadeInUp}
+            className="relative mb-10 md:mb-14 overflow-hidden rounded-3xl shadow-2xl ring-1 ring-outline-variant/60"
+          >
+            <Image
+              src={aboutPhotos.teamGroup.src}
+              alt={aboutPhotos.teamGroup.alt[locale]}
+              width={aboutPhotos.teamGroup.width}
+              height={aboutPhotos.teamGroup.height}
+              sizes="(min-width: 1280px) 1200px, 94vw"
+              className="w-full h-auto"
+            />
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-primary via-secondary-fixed to-primary" />
+          </motion.figure>
+
+          <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-5">
+            {teamHeadshots.map((person, index) => (
+              <motion.li
+                key={person.src}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: (index % 6) * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="group w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)] md:w-[calc(25%-0.94rem)] lg:w-[calc(16.666%-1.05rem)]"
+              >
+                <div className="relative aspect-square overflow-hidden rounded-2xl bg-primary/5 shadow-sm ring-1 ring-outline-variant/60 transition-shadow duration-300 group-hover:shadow-xl">
+                  <Image
+                    src={person.src}
+                    alt={person.alt[locale]}
+                    fill
+                    sizes="(min-width: 1024px) 190px, (min-width: 768px) 24vw, (min-width: 640px) 32vw, 48vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-center scale-x-0 bg-secondary-fixed transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Inside our office — tour video + photo gallery                      */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="py-section-gap relative overflow-hidden bg-surface-container-low" id="office">
+        <div className="pointer-events-none absolute -top-24 -start-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+        <Container className="relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            <motion.div {...fadeInUp} className="lg:col-span-7 order-2 lg:order-1">
+              <span className="text-secondary font-label-sm text-label-sm uppercase tracking-[0.2em] mb-4 block">
+                {a.office.eyebrow}
+              </span>
+              <h2 className="font-headline-lg text-headline-lg text-primary mb-4">{a.office.title}</h2>
+              <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-8">
+                {a.office.subtitle}
+              </p>
+              <h3 className="font-label-sm text-label-sm uppercase tracking-[0.15em] text-primary/70 mb-4">
+                {a.office.galleryTitle}
+              </h3>
+              <PhotoGallery
+                photos={officeLifePhotos}
+                gridClassName="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4"
+                sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 46vw"
+              />
+            </motion.div>
+
+            <motion.div
+              className="lg:col-span-5 order-1 lg:order-2"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <OfficeTourVideo />
+            </motion.div>
+          </div>
+        </Container>
+      </section>
 
       {/* ------------------------------------------------------------------ */}
       {/* Purpose — Goal / Vision / Mission                                   */}

@@ -78,16 +78,55 @@ export function HeroSection() {
             animate={{ scale: 1.18 }}
             transition={{ duration: AUTO_ADVANCE_MS / 1000 + 1.2, ease: "linear" }}
           >
-            <Image
-              src={active.image}
-              alt={`${t.hero.branchLabel[active.branch]} — ${slideText.title}`}
-              fill
-              priority
-              /* Mirror in Arabic so the subject sits opposite the RTL text */
-              className={`object-cover ${isRtl ? "-scale-x-100" : ""}`}
-              style={{ objectPosition: active.focus }}
-              sizes="100vw"
-            />
+            {(() => {
+              const alt = `${t.hero.branchLabel[active.branch]} — ${slideText.title}`;
+              // Dedicated RTL art beats mirroring; mirroring is skipped for photos with text in them
+              const desktopSrc = isRtl && active.imageRtl ? active.imageRtl : active.image;
+              const mirror = isRtl && !active.imageRtl && active.mirrorInRtl !== false;
+              // Composites keep the photo side in view; that side flips with the reading direction
+              const desktopFocus =
+                isRtl && active.imageRtl ? active.focus.replace("right", "left") : active.focus;
+              // Only the first slide is the LCP candidate; later slides load when shown.
+              // Lazy + display:none means the variant for the other screen size is never downloaded.
+              const loading = index === 0 ? { priority: true } : { loading: "eager" as const };
+              const lazyLoading = index === 0 ? { priority: true } : { loading: "lazy" as const };
+
+              if (!active.mobileImage) {
+                return (
+                  <Image
+                    src={desktopSrc}
+                    alt={alt}
+                    fill
+                    {...loading}
+                    className={`object-cover ${mirror ? "-scale-x-100" : ""}`}
+                    style={{ objectPosition: active.focus }}
+                    sizes="100vw"
+                  />
+                );
+              }
+              return (
+                <>
+                  <Image
+                    src={desktopSrc}
+                    alt={alt}
+                    fill
+                    {...lazyLoading}
+                    className="hidden lg:block object-cover"
+                    style={{ objectPosition: desktopFocus }}
+                    sizes="100vw"
+                  />
+                  <Image
+                    src={active.mobileImage}
+                    alt={alt}
+                    fill
+                    {...lazyLoading}
+                    className="lg:hidden object-cover"
+                    style={{ objectPosition: active.mobileFocus ?? "center" }}
+                    sizes="100vw"
+                  />
+                </>
+              );
+            })()}
           </motion.div>
         </motion.div>
       </AnimatePresence>

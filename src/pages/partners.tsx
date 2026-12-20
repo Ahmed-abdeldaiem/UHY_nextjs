@@ -155,10 +155,15 @@ export default function PartnersPage() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-40px" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-6 max-w-6xl xl:max-w-7xl mx-auto"
+              /* Flex-wrap + centre: an incomplete last row always sits in the middle, at every width */
+              className="flex flex-wrap justify-center gap-4 md:gap-6 max-w-6xl mx-auto"
             >
               {strategicPartnerLogos.map((logo) => (
-                <motion.li key={logo.id} variants={staggerItem} className="group relative">
+                <motion.li
+                  key={logo.id}
+                  variants={staggerItem}
+                  className="group relative w-full max-w-sm sm:max-w-none sm:w-[calc(50%-0.5rem)] md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(25%-1.125rem)]"
+                >
                   <div className={logoCardClass}>
                     <span
                       aria-hidden="true"

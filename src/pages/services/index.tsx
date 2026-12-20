@@ -151,7 +151,7 @@ export default function ServicesPage() {
               >
                 <div
                   className="pointer-events-none absolute -bottom-10 -end-10 w-56 h-56 bg-no-repeat bg-contain bg-right-bottom opacity-[0.1] transition-all duration-500 group-hover:opacity-20 group-hover:scale-110"
-                  style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+                  style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
                 />
                 <span className="relative shrink-0 inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-surface-white/15 border border-surface-white/20 text-secondary-fixed backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
                   <MaterialIcon name="domain" className="text-4xl md:text-5xl" />

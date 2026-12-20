@@ -36,7 +36,7 @@ export default function ExpertisePage() {
       ogImage={assets.images.expertiseHero}
     >
       {/* ------------------------------------------------------------------ */}
-      {/* Hero — T3.jpeg                                                      */}
+      {/* Hero — team meeting (Alexandria office)                             */}
       {/* ------------------------------------------------------------------ */}
       <section className="relative w-full overflow-hidden bg-primary min-h-[440px] md:min-h-[630px] flex items-center">
         <div className="absolute inset-0 z-0">
@@ -45,7 +45,8 @@ export default function ExpertisePage() {
             alt=""
             fill
             priority
-            className={`object-cover object-center ${isRtl ? "-scale-x-100" : ""}`}
+            /* Not mirrored in Arabic: the photo has readable signs */
+            className="object-cover object-[center_40%]"
             sizes="100vw"
           />
         </div>
@@ -123,7 +124,7 @@ export default function ExpertisePage() {
                   {/* Brand watermark */}
                   <div
                     className="pointer-events-none absolute -bottom-6 -end-6 w-36 h-36 bg-contain bg-no-repeat bg-right-bottom opacity-0 scale-90 group-hover:opacity-[0.14] group-hover:scale-100 transition-all duration-500"
-                    style={{ backgroundImage: "url('/logo-icon-white.png')" }}
+                    style={{ backgroundImage: "url('/logo-icon-white-1.png')" }}
                   />
 
                   {/* Index mark */}

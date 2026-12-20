@@ -295,7 +295,7 @@ export const translations = {
       nextSlide: "Next slide",
       goToSlide: "Go to slide",
       slides: {
-        cairoTeam: {
+        oneTeam: {
           badge: "Trusted Financial Consultants",
           title: "One Team, Endless Possibilities",
           description:
@@ -312,6 +312,12 @@ export const translations = {
           title: "Excellence in Every Detail",
           description:
             "Waled Mounir & Mohamed Arafa — a partnership devoted to precision, compliance and lasting client relationships.",
+        },
+        ourTeam: {
+          badge: "Our Team",
+          title: "The People Behind Every Engagement",
+          description:
+            "Auditors, accountants and tax specialists — working side by side with the partners on every client file, in Cairo and Alexandria.",
         },
       },
     },
@@ -380,6 +386,7 @@ export const translations = {
           "Our offices in the Arab Republic of Egypt — We welcome you in Cairo and Alexandria and serve all our clients in all governorates as well as the countries of the Arab world.",
       },
       mapLabel: "Office location on Google Maps",
+      officePhotos: "Inside our offices",
       contactOffice: "Contact this office",
     },
     successPartners: {
@@ -593,6 +600,21 @@ export const translations = {
       },
     },
     about: {
+      team: {
+        eyebrow: "Our People",
+        title: "Meet Our Team",
+        subtitle:
+          "Our partners and professionals — one team behind every audit, tax filing and advisory engagement.",
+      },
+      office: {
+        eyebrow: "Inside Upper Hand Young",
+        title: "A Day at Our Office",
+        subtitle:
+          "Take a short tour inside Upper Hand Young and see the team at work — from partner briefings to the daily work on client files.",
+        videoLabel: "Upper Hand Young office tour video",
+        playVideo: "Watch the office tour",
+        galleryTitle: "Moments from our workday",
+      },
       meta: {
         title: "About Us | Upper Hand Young | Waled Mounir & Mohamed Arafa",
         description:
@@ -973,6 +995,12 @@ export const translations = {
           ],
         },
       },
+    },
+    gallery: {
+      open: "View photo",
+      close: "Close",
+      previous: "Previous photo",
+      next: "Next photo",
     },
     companyProfile: {
       label: "Company Profile",
@@ -1519,7 +1547,7 @@ export const translations = {
       nextSlide: "الشريحة التالية",
       goToSlide: "الانتقال إلى الشريحة",
       slides: {
-        cairoTeam: {
+        oneTeam: {
           badge: "مستشارون ماليون موثوقون",
           title: "فريق واحد، إمكانات لا حدود لها",
           description:
@@ -1536,6 +1564,12 @@ export const translations = {
           title: "تميز في كل التفاصيل",
           description:
             "وليد منير ومحمد عرفة — شراكة مكرسة للدقة والامتثال وبناء علاقات دائمة مع العملاء.",
+        },
+        ourTeam: {
+          badge: "فريقنا",
+          title: "الفريق وراء كل مهمة",
+          description:
+            "مراجعون ومحاسبون وأخصائيو ضرائب يعملون جنبًا إلى جنب مع الشركاء في كل ملف، في القاهرة والإسكندرية.",
         },
       },
     },
@@ -1604,6 +1638,7 @@ export const translations = {
           "مكاتبنا في جمهورية مصر العربية — نرحّب بكم في القاهرة والإسكندرية ونخدم جميع عملائنا في جميع المحافظات وكذلك دول الوطن العربي.",
       },
       mapLabel: "موقع المكتب على خرائط جوجل",
+      officePhotos: "من داخل مكاتبنا",
       contactOffice: "تواصل مع هذا المكتب",
     },
     successPartners: {
@@ -1817,6 +1852,21 @@ export const translations = {
       },
     },
     about: {
+      team: {
+        eyebrow: "فريق العمل",
+        title: "تعرّف على فريقنا",
+        subtitle:
+          "شركاؤنا ونخبة المتخصصين لدينا — فريق واحد خلف كل مراجعة وإقرار ضريبي ومهمة استشارية.",
+      },
+      office: {
+        eyebrow: "من داخل آبر هاند يانج",
+        title: "يوم في مكتبنا",
+        subtitle:
+          "جولة قصيرة داخل آبر هاند يانج لترى الفريق أثناء العمل — من اجتماعات الشركاء إلى العمل اليومي على ملفات العملاء.",
+        videoLabel: "فيديو جولة داخل مكتب آبر هاند يانج",
+        playVideo: "شاهد جولة المكتب",
+        galleryTitle: "لحظات من يوم العمل",
+      },
       meta: {
         title: "من نحن | Upper Hand Young | وليد منير ومحمد عرفة",
         description:
@@ -2196,6 +2246,12 @@ export const translations = {
           ],
         },
       },
+    },
+    gallery: {
+      open: "عرض الصورة",
+      close: "إغلاق",
+      previous: "الصورة السابقة",
+      next: "الصورة التالية",
     },
     companyProfile: {
       label: "الملف التعريفي",

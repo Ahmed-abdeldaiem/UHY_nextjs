@@ -29,13 +29,13 @@ export const assets = {
     /** Branded background used behind the site footer */
     footerBackground: "/footer.jpg",
     /** Contact page hero background */
-    contactHero: "/contact.jpg",
+    contactHero: "/images/contact/welcome-wide-ltr.jpg",
     /** Services page hero background */
     servicesHero: "/service.jpg",
     /** Locations page hero background */
-    locationsHero: "/location.jpeg",
+    locationsHero: "/images/office/reception-wide-ltr.jpg",
     /** Expertise page hero background */
-    expertiseHero: "/T3-1.jpeg",
+    expertiseHero: "/images/expertise/team-meeting.jpg",
     /** Insights page hero background */
     insightsHero: "/insights.jpg",
     /** Success Partners page hero background */
@@ -110,19 +110,55 @@ export const officialContact = {
 // ---------------------------------------------------------------------------
 
 export interface HeroSlide {
-  id: "cairoTeam" | "alexLeadership" | "alexExcellence";
+  id: "oneTeam" | "alexLeadership" | "alexExcellence" | "ourTeam";
+  /** Wide image (desktop). For portrait photos this is a composite with the subject on the right. */
   image: string;
+  /** Same composite with the subject on the left — used in Arabic instead of mirroring the photo */
+  imageRtl?: string;
+  /** Original portrait photo for phones & tablets (below the lg breakpoint) */
+  mobileImage?: string;
   branch: "cairo" | "alexandria";
-  /** object-position focus so faces stay in frame while cropping */
+  /**
+   * object-position focus so faces stay in frame while cropping.
+   * For composites use "right …" — it flips to "left …" automatically in Arabic.
+   */
   focus: string;
+  /** object-position for mobileImage */
+  mobileFocus?: string;
+  /**
+   * Mirror the photo in Arabic so the subject sits opposite the RTL text.
+   * Off for photos with readable signs/books (they would read backwards).
+   */
+  mirrorInRtl?: boolean;
 }
-
 
 export const heroSlides: HeroSlide[] = [
   { id: "alexLeadership", image: "/T3.jpeg", branch: "alexandria", focus: "center top" },
-  { id: "cairoTeam", image: "/SL1-1.jpg", branch: "cairo", focus: "center 20%" },
-  { id: "alexExcellence", image: "/SL2-2.jpg", branch: "alexandria", focus: "center top" },
- 
+  {
+    id: "oneTeam",
+    image: "/images/hero/arafa-desk-wide-ltr.jpg",
+    imageRtl: "/images/hero/arafa-desk-wide-rtl.jpg",
+    mobileImage: "/images/hero/arafa-desk.jpg",
+    branch: "cairo",
+    focus: "right 30%",
+    mobileFocus: "center 40%",
+  },
+  {
+    id: "alexExcellence",
+    image: "/images/hero/mounir-desk-wide-ltr.jpg",
+    imageRtl: "/images/hero/mounir-desk-wide-rtl.jpg",
+    mobileImage: "/images/hero/mounir-desk.jpg",
+    branch: "alexandria",
+    focus: "right 30%",
+    mobileFocus: "60% 45%",
+  },
+  {
+    id: "ourTeam",
+    image: "/images/hero/team-line.jpg",
+    branch: "cairo",
+    focus: "center 40%",
+    mirrorInRtl: false,
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -239,8 +275,6 @@ export type TeamStrengthFeatureKey = (typeof teamStrength.features)[number]["key
 // ---------------------------------------------------------------------------
 
 export const aboutImages = {
-  hero: "/egypt.jpg",
-  story: "/wm.jpeg",
   partnershipBackground: "/footer.jpg",
 } as const;
 
@@ -350,7 +384,16 @@ export type StrategicPartnerLogo = SuccessPartnerLogo;
 
 export const strategicPartnerLogos: StrategicPartnerLogo[] = [
   { id: "sp1", src: "/statigic-partners/sp1.jpg" },
-  { id: "sp2", src: "/statigic-partners/sp2.png" },
+  {
+    id: "sp2",
+    src: "/statigic-partners/sp2.png",
+    alt: "AL BATEL Consulting (Egypt) — الباتل للاستشارات (مصر)",
+  },
+  {
+    id: "sp6",
+    src: "/statigic-partners/sp6.png",
+    alt: "AlBatel & Co. Professional Services (Saudi Arabia) — الباتل وشركاه للاستشارات المهنية (السعودية)",
+  },
   { id: "sp3", src: "/statigic-partners/sp3.png" },
   { id: "sp4", src: "/statigic-partners/sp4.png" },
   { id: "sp5", src: "/statigic-partners/sp5.png" },

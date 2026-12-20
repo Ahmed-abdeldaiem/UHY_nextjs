@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { assets, offices, officialContact, socialLinks } from "@/data/home";
+import { heroArt } from "@/data/media";
 import { useLanguage } from "@/context/LanguageContext";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Container } from "@/components/ui/Container";
@@ -32,11 +33,12 @@ export default function ContactPage() {
       <section className="relative w-full overflow-hidden bg-primary min-h-[45vh] md:min-h-[65vh] flex items-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src={assets.images.contactHero}
+            src={isRtl ? heroArt.contact.rtl : heroArt.contact.ltr}
             alt=""
             fill
             priority
-            className={`object-cover object-center ${isRtl ? "-scale-x-100" : ""}`}
+            /* Photo sits opposite the text; anchor to that side so it is never cropped away */
+            className={`object-cover ${isRtl ? "object-left" : "object-right"}`}
             sizes="100vw"
           />
         </div>
