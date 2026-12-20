@@ -15,6 +15,9 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { LeadershipSection } from "@/components/sections/shared/LeadershipSection";
 import { SuccessPartnersTeaser } from "@/components/sections/shared/SuccessPartnersTeaser";
+import { BookFairAnnouncement } from "@/components/sections/expertise/BookFairAnnouncement";
+import { cairoBookFair2027, youtubeWatchUrl } from "@/data/events";
+import { absoluteAssetUrl, localizedUrl } from "@/lib/seo";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 
 const HERO_GRADIENT =
@@ -25,8 +28,49 @@ const HERO_GRADIENT =
  * professional presence at fairs, bookstores and universities.
  */
 export default function ExpertisePage() {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
   const e = t.expertisePage;
+  const bf = e.bookFair;
+
+  // Event rich result for Google (date, venue, poster, video) — Cairo International Book Fair 2027
+  const bookFairJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: bf.title,
+    description: bf.description,
+    startDate: cairoBookFair2027.start,
+    endDate: cairoBookFair2027.end,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    inLanguage: "ar",
+    image: [
+      absoluteAssetUrl(cairoBookFair2027.posters.wide.src),
+      absoluteAssetUrl(cairoBookFair2027.posters.portrait.src),
+    ],
+    location: {
+      "@type": "Place",
+      name: `${bf.venue} — ${bf.hall}`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Egypt International Exhibition Center, Fifth Settlement",
+        addressLocality: "New Cairo",
+        addressRegion: "Cairo",
+        addressCountry: "EG",
+      },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "Batel Abdullah Al-Batel Foundation for Research & Studies",
+      url: cairoBookFair2027.foundationUrl,
+    },
+    performer: ["Batel Abdullah Al-Batel", "Mohamed Arafa", "Waled Mounir"].map((name) => ({
+      "@type": "Person",
+      name,
+    })),
+    about: { "@type": "Book", name: e.publications.items.corruptionSports.title, url: cairoBookFair2027.bookUrl },
+    subjectOf: { "@type": "VideoObject", name: bf.title, url: youtubeWatchUrl(cairoBookFair2027.youtubeId) },
+    url: `${localizedUrl("/expertise", locale)}#book-fair`,
+  };
 
   return (
     <SiteLayout
@@ -34,6 +78,7 @@ export default function ExpertisePage() {
       description={e.meta.description}
       path="/expertise"
       ogImage={assets.images.expertiseHero}
+      jsonLd={bookFairJsonLd}
     >
       {/* ------------------------------------------------------------------ */}
       {/* Hero — team meeting (Alexandria office)                             */}
@@ -152,6 +197,11 @@ export default function ExpertisePage() {
 
       {/* Leadership (shared with About) */}
       <LeadershipSection />
+
+      {/* Announcement band above the books — Cairo International Book Fair 2027 */}
+      <div id="book-fair" className="scroll-mt-28">
+        <BookFairAnnouncement />
+      </div>
 
       {/* ------------------------------------------------------------------ */}
       {/* Publications                                                        */}

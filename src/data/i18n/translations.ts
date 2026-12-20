@@ -442,6 +442,35 @@ export const translations = {
       },
     },
     expertisePage: {
+      bookFair: {
+        badge: "Official announcement",
+        upcoming: "Upcoming",
+        past: "Held",
+        eyebrow: "58th Cairo International Book Fair · January 2027",
+        title: "Book discussion: “Corruption & Fraud in Sport”",
+        description:
+          "Our founding partners join co-author Batel Abdullah Al-Batel for an open discussion of the book at the Cairo International Book Fair — fraud, governance and transparency in the business of sport.",
+        weekday: "Thursday",
+        day: "21",
+        monthYear: "January 2027",
+        time: "6:00 – 7:00 PM (Cairo time)",
+        venue: "Egypt International Exhibition Center · Fifth Settlement, New Cairo",
+        hall: "Hall 1 · Stand C26",
+        authorsLabel: "Authors",
+        authors: "Batel Abdullah Al-Batel · Mohamed Arafa · Waled Mounir",
+        sponsor: "Sponsored by the Batel Abdullah Al-Batel Foundation for Research & Studies — lead sponsor of the release",
+        watchVideo: "Watch the official video",
+        addToCalendar: "Add to calendar",
+        directions: "Directions",
+        foundationSite: "Foundation website",
+        aboutBook: "About the book",
+        closeVideo: "Close video",
+        posterAlt:
+          "Official poster: “Corruption & Fraud in Sport” at the Cairo International Book Fair, Thursday 21 January 2027, 6–7 PM",
+        calendarTitle: "Book discussion: Corruption & Fraud in Sport — Cairo International Book Fair",
+        calendarDetails:
+          "Discussion of “Corruption & Fraud in Sport” with the authors Batel Abdullah Al-Batel, Mohamed Arafa and Waled Mounir. Hall 1, Stand C26.",
+      },
       meta: {
         title: "Our Expertise | Upper Hand Young | Waled Mounir & Mohamed Arafa",
         description:
@@ -1694,6 +1723,35 @@ export const translations = {
       },
     },
     expertisePage: {
+      bookFair: {
+        badge: "إعلان رسمي",
+        upcoming: "قريبًا",
+        past: "أُقيم",
+        eyebrow: "معرض القاهرة الدولي للكتاب · الدورة 58 · يناير 2027",
+        title: "لقاء حول كتاب «الفساد والاحتيال في الرياضة»",
+        description:
+          "يشارك الشريكان المؤسسان مع المؤلف باتل عبدالله الباتل في لقاء مفتوح حول الكتاب ضمن معرض القاهرة الدولي للكتاب — عن الاحتيال والحوكمة والشفافية في اقتصاد الرياضة.",
+        weekday: "الخميس",
+        day: "21",
+        monthYear: "يناير 2027",
+        time: "من 6 إلى 7 مساءً (بتوقيت القاهرة)",
+        venue: "مركز مصر للمعارض الدولية · التجمع الخامس، القاهرة الجديدة",
+        hall: "القاعة (1) · C26",
+        authorsLabel: "تأليف",
+        authors: "باتل عبدالله الباتل · محمد عرفة · وليد منير",
+        sponsor: "برعاية مؤسسة باتل عبدالله الباتل للبحوث والدراسات — الراعي الأول للإصدار",
+        watchVideo: "شاهد الفيديو الرسمي",
+        addToCalendar: "أضف إلى التقويم",
+        directions: "الاتجاهات",
+        foundationSite: "موقع المؤسسة",
+        aboutBook: "عن الكتاب",
+        closeVideo: "إغلاق الفيديو",
+        posterAlt:
+          "البوستر الرسمي: كتاب «الفساد والاحتيال في الرياضة» في معرض القاهرة الدولي للكتاب، الخميس 21 يناير 2027، من 6 إلى 7 مساءً",
+        calendarTitle: "لقاء حول كتاب «الفساد والاحتيال في الرياضة» — معرض القاهرة الدولي للكتاب",
+        calendarDetails:
+          "لقاء حول كتاب «الفساد والاحتيال في الرياضة» مع المؤلفين باتل عبدالله الباتل ومحمد عرفة ووليد منير. القاعة (1) · C26.",
+      },
       meta: {
         title: "خبراتنا | Upper Hand Young | وليد منير ومحمد عرفة",
         description:
